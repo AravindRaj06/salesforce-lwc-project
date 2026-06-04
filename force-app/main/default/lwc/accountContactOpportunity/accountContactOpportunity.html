@@ -1,0 +1,19 @@
+<template>
+        <lightning-card  title="Account  Contact  Opportunity">
+            <div class="slds-m-around_medium">
+                <lightning-card title = "Account" icon-name="standard:account" variant="base">
+                  <lightning-input type="text"  name ="name" label="Name" onchange={handleAccountChange}></lightning-input>
+                  <lightning-input type="text" name ="industry" label="Industry" onchange={handleAccountChange}></lightning-input>
+                  <lightning-input type="text" name ="rating" label="Rating" onchange={handleAccountChange}></lightning-input>
+                  <lightning-input type="text"  name ="email" value={formData.shared.email} label="Email" onchange={handleChange}></lightning-input>
+                  <lightning-input type="text" name ="phone" value={formData.shared.phone} label="Phone" onchange={handleChange}></lightning-input>
+                  <div class="slds-m-around_medium slds-align_absolute-center">
+                    <lightning-button label="Create Account" variant="brand" onclick={createAccount}></lightning-button>
+                  </div>
+                </lightning-card>
+            </div>
+<div>
+  <c-a-contact-child onnamechange = {handleContactNameChange} oncontactchange={handleContactEmailChange}> </c-a-contact-child>
+</div>
+        </lightning-card>
+</template>
