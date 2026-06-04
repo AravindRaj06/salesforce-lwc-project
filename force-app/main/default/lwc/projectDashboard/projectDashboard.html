@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="Project Dashboard">
+          <lightning-button-icon  slot="actions"
+        icon-name="utility:refresh"
+        alternative-text="Refresh"
+        onclick={handleRefresh} >
+    </lightning-button-icon>
+        <lightning-layout multiple-rows="true">
+            <template if:true={projects}>
+                <template for:each={projectsWithStatus} for:item="project">
+                    <lightning-layout-item key={project.Id} size="6" padding="around-small" small-device-size="3"
+                        medium-device-size="6" large-device-size="3" class="slds-wrap">
+                        <div class="slds-box slds-theme_default slds-shadow_small ">
+                            <p class="slds-text-heading_small slds-truncate slds-text-align_center">
+                                <strong>{project.Name}</strong>
+                            </p>
+                            <p class="slds-text-body_regular"><strong>Status: </strong><span
+                                    class={project.statusClass}>
+                                    {project.Status__c}
+                                </span></p>
+                            <p class="slds-text-body_regular"><strong>Start Date:</strong> {project.Start_Date__c}</p>
+                            <p class="slds-text-body_regular"><strong> Date :</strong> {project.End_Date__c}</p>
+                            <p class="slds-text-body_regular slds-m-bottom_medium"><strong> Progress :</strong>
+                                <lightning-progress-bar size="medium"
+                                    value={project.Progress__c}></lightning-progress-bar>
+                            </p>
+                            <div class=" slds-m-top_medium slds-grid slds-gutters_x-small slds-wrap">
+                                <lightning-button variant="brand-outline" label="Project Details" value={project.Id}
+                                    onclick={handleClick}></lightning-button>
+                                <lightning-button class="slds-m-left_x-small" variant="brand-outline" value={project.Id} label="Go to Task"
+                                    onclick={handleTask}></lightning-button>
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                </template>
+            </template>
+        </lightning-layout>
+
+    </lightning-card>
+</template>

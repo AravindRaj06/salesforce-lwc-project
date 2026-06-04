@@ -1,0 +1,85 @@
+<template>
+    <lightning-card>
+    <lightning-layout horizontal-align="center">
+
+        <lightning-layout-item size="2" padding="around-small" class="status-column">
+            <p class="slds-text-heading_small slds-text-align_center slds-m-bottom_small">
+                <strong>Not Started</strong>
+            </p>
+           <template if:true={task}>
+            <template for:each={notStarted} for:item="item">
+                 <div  key={item.Id} class="slds-box slds-theme_default slds-shadow_small slds-m-bottom_small">
+                    <p>Status : {item.Status__c}</p>
+                 </div>
+            </template>
+           </template>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="2" padding="around-small" class="status-column">
+            <p class="slds-text-heading_small slds-text-align_center slds-m-bottom_small">
+                <strong>In Progress</strong>
+            </p>
+             <template if:true={task}>
+            <template for:each={inProgress} for:item="item">
+                 <div  key={item.Id} class="slds-box slds-theme_default slds-shadow_small slds-m-bottom_small ">
+                    <p>Status : {item.Status__c}</p>
+                 </div>
+            </template>
+           </template>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="2" padding="around-small" class="status-column">
+           <p class="slds-text-heading_small slds-text-align_center slds-m-bottom_small">
+                <strong>Blocked</strong>
+            </p>
+             <template if:true={task}>
+            <template for:each={blocked} for:item="item">
+                 <div  key={item.Id} class="slds-box slds-theme_default slds-shadow_small slds-m-bottom_small">
+                    <p>Status : {item.Status__c}</p>
+                 </div>
+            </template>
+           </template>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="2" padding="around-small" class="status-column">
+            <p class="slds-text-heading_small slds-text-align_center slds-m-bottom_small">
+                <strong>In Review</strong>
+            </p>
+             <template if:true={task}>
+            <template for:each={inReview} for:item="item">
+                 <div  key={item.Id} class="slds-box slds-theme_default slds-shadow_small slds-m-bottom_small">
+                    <p>Status : {item.Status__c}</p>
+                 </div>
+            </template>
+           </template>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="2" padding="around-small" class="status-column">
+           <p class="slds-text-heading_small slds-text-align_center slds-m-bottom_small">
+                <strong>Completed</strong>
+            </p>
+             <template if:true={task}>
+            <template for:each={completed} for:item="item">
+                 <div  key={item.Id} class="slds-box slds-theme_default slds-shadow_small slds-m-bottom_small slds-theme_success">
+                    <p>Status : {item.Status__c}</p>
+                 </div>
+            </template>
+           </template>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="2" padding="around-small">
+            <p class="slds-text-heading_small slds-text-align_center slds-m-bottom_small">
+                <strong>Cancelled</strong>
+            </p>
+             <template if:true={task}>
+            <template for:each={cancelled} for:item="item">
+                 <div  key={item.Id} class="slds-box slds-theme_default slds-shadow_small slds-m-bottom_small">
+                    <p>Status : {item.Status__c}</p>
+                 </div>
+            </template>
+           </template>
+        </lightning-layout-item>
+
+    </lightning-layout>
+</lightning-card>
+</template>
